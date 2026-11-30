@@ -297,7 +297,7 @@ causes media on the Item Show page to be blurred automatically.
 | Template | Description | Recommended Use | Notes |
 |-----------|-------------|-----------------|-------|
 | Caption Alongside Media | Standard MDE media presentation. Displays media alongside its title and supporting text. | Default template for most exhibition pages. | Recommended default option. |
-| Caption Alongside Media with Additional Metadata | Displays media with title, caption, alternative title, date, location and reference number when available. | Archival and special collections content. | Metadata can be hidden using metadata CSS classes. |
+| Caption Alongside Media with Additional Metadata | Displays media with title, caption, date and reference number when available. | Partial files in the theme (/view/common/partial) can be edited to load the Alternative Title, Location, or Publisher fields for individual sites. | Metadata can be hidden using CSS classes. |
 | Caption Alongside Media in a Container | Container-based variation of the metadata template. | Portrait images and narrow objects. | Prevents excessive whitespace around portrait media. |
 | Caption Alongside Media – YouTube | Displays YouTube videos alongside supporting content. | Embedded video content. | Visitors may need to consent to cookies before playback is available. |
 | Caption Alongside Media – IIIF Lazy Load | Delays loading of IIIF images until required. | Image-heavy exhibitions. | Improves page performance. |
