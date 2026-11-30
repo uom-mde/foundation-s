@@ -1,0 +1,37 @@
+<?php
+$site = $this->currentSite();
+
+$allowedSites = [
+    'carla-en',
+    'carla-es',
+    'carla-pt',
+    'corala',
+    'corala-es',
+    'indigenous-youth-subcultures',
+    'extra-illustrated-books',
+    'founders-and-funders',
+    'islamic-science',
+    'sikh-heritage',
+    'territorios-digitales',
+    'jewish-manuscripts',
+    'women-who-shaped-manchester',
+    'x-stands-for-nothing',
+];
+
+if (!$site || !in_array($site->slug(), $allowedSites, true)) {
+    return;
+}
+
+$locations = $item->value(
+    'curation:location',
+    ['all' => true]
+);
+?>
+
+<?php foreach ($locations as $location): ?>
+
+    <div class="metadata-value location text-center">
+        <?php echo $this->escapeHtml($location); ?>
+    </div>
+
+<?php endforeach; ?>
