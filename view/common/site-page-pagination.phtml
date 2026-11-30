@@ -1,10 +1,8 @@
-
 <?php
 $translate = $this->plugin('translate');
 ?>
 
 <?php if ($prevPage || $nextPage): ?>
-
 
     <nav class="exhibition-pagination"
         aria-label="<?= $this->escapeHtmlAttr(
@@ -16,7 +14,9 @@ $translate = $this->plugin('translate');
             href="<?= $this->escapeHtmlAttr($prevPage->siteUrl()) ?>">
 
                 <span class="exhibition-pagination__direction">
-                    &larr; <?= $this->escapeHtml($translate('Previous')) ?>
+                    <span class="fas fa-long-arrow-alt-left exhibition-pagination__icon"
+                          aria-hidden="true"></span>
+                    <?= $this->escapeHtml($translate('Previous')) ?>
                 </span>
 
                 <span class="exhibition-pagination__title">
@@ -31,7 +31,9 @@ $translate = $this->plugin('translate');
             href="<?= $this->escapeHtmlAttr($nextPage->siteUrl()) ?>">
 
                 <span class="exhibition-pagination__direction">
-                    <?= $this->escapeHtml($translate('Next')) ?> &rarr;
+                    <?= $this->escapeHtml($translate('Next')) ?>
+                    <span class="fas fa-long-arrow-alt-right exhibition-pagination__icon"
+                          aria-hidden="true"></span>
                 </span>
 
                 <span class="exhibition-pagination__title">
