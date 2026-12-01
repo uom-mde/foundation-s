@@ -1,51 +1,39 @@
-<?php
-$tintClass = $tint === 'light' ? 'tint-light' : 'tint-dark';
-?>
+<div class="full-width img-hero">
 
-<figure class="responsive-banner responsive-banner--overlay">
+    <?= $this->partial(
+        'common/partial/responsive-banner-image',
+        [
+            'images' => $images,
+            'altText' => $altText,
+        ]
+    ) ?>
 
-    <div class="full-width img-hero <?= $tintClass ?>">
+    <div class="grid-container">
+        <div class="hero-title-img">
 
-        <?= $this->partial(
-            'common/partial/responsive-banner-image',
-            [
-                'images' => $images,
-                'altText' => $altText,
-            ]
-        ) ?>
+            <?php if ($header): ?>
+                <h1><?= $this->escapeHtml($header) ?></h1>
+            <?php endif; ?>
 
-        <div class="grid-container">
+            <?php if ($subheader): ?>
+                <p><?= $this->escapeHtml($subheader) ?></p>
+            <?php endif; ?>
 
-            <div class="hero-title-img">
+        </div>
+    </div>
 
-                <?php if ($header): ?>
-                    <h2><?= $this->escapeHtml($header) ?></h2>
-                <?php endif; ?>
+</div>
 
-                <?php if ($subheader): ?>
-                    <p><?= $this->escapeHtml($subheader) ?></p>
-                <?php endif; ?>
+<?php if ($caption): ?>
 
-            </div>
+    <div class="full-width dark-background
+        large-padding-horizontal-1
+        xlarge-padding-horizontal-2">
 
+        <div class="caption asset-caption">
+            <p><?= nl2br($this->escapeHtml($caption)) ?></p>
         </div>
 
     </div>
 
-    <?php if ($caption): ?>
-
-        <figcaption class="full-width dark-background
-            large-padding-horizontal-1
-            xlarge-padding-horizontal-2">
-
-            <div class="caption asset-caption">
-
-                <p><?= nl2br($this->escapeHtml($caption)) ?></p>
-
-            </div>
-
-        </figcaption>
-
-    <?php endif; ?>
-
-</figure>
+<?php endif; ?>
