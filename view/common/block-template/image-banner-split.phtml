@@ -1,47 +1,102 @@
-<figure class="responsive-banner responsive-banner--split">
+<?php
 
-    <div class="full-width banner-split">
+// Convert introductory text into individual paragraphs.
+$paragraphs = preg_split(
+    '/\R(?:[ \t]*\R)+/u',
+    trim((string) ($bodyText ?? '')),
+    -1,
+    PREG_SPLIT_NO_EMPTY
+);
 
-        <div class="banner-split__image">
+?>
 
-            <?= $this->partial(
-                'common/partial/responsive-banner-image',
-                [
-                    'images' => $images,
-                    'altText' => $altText,
-                ]
-            ) ?>
+<div class="openseadragon-block-text-image
+    grid-x grid-padding-x full-width no-padding-top
+    flex-container flex-dir-column large-flex-dir-row
+    no-margin-top">
 
-        </div>
+    <!-- Image Element -->
+    <div class="small-12 large-7 xlarge-8">
 
-        <div class="banner-split__content">
+        <?= $this->partial(
+            'common/partial/responsive-banner-image',
+            [
+                'images' => $images,
+                'altText' => $altText,
+            ]
+        ) ?>
 
-            <?php if ($header): ?>
-                <h2><?= $this->escapeHtml($header) ?></h2>
-            <?php endif; ?>
+        <?php if ($caption): ?>
 
-            <?php if ($subheader): ?>
-                <p><?= $this->escapeHtml($subheader) ?></p>
-            <?php endif; ?>
+            <div class="large-padding-horizontal-1
+                xlarge-padding-horizontal-2 dark-background">
 
-        </div>
+                <div class="caption asset-caption">
 
-    </div>
+                    <p><?= nl2br(
+                        $this->escapeHtml($caption)
+                    ) ?></p>
 
-    <?php if ($caption): ?>
-
-        <figcaption class="full-width dark-background
-            large-padding-horizontal-1
-            xlarge-padding-horizontal-2">
-
-            <div class="caption asset-caption">
-
-                <p><?= nl2br($this->escapeHtml($caption)) ?></p>
+                </div>
 
             </div>
 
-        </figcaption>
+        <?php endif; ?>
 
-    <?php endif; ?>
+    </div>
 
-</figure>
+    <!-- Text Element -->
+    <div class="small-12 large-5 xlarge-4
+        flex-container flex-dir-column
+        align-middle align-center
+        padding-vertical-1
+        large-padding-vertical-2
+        xlarge-padding-vertical-3">
+
+        <?php if ($header || $subheader): ?>
+
+            <div class="padding-horizontal-1
+                large-padding-1
+                large-padding-horizontal-2
+                xlarge-padding-horizontal-3">
+
+                <?php if ($header): ?>
+
+                    <h1><?= $this->escapeHtml($header) ?></h1>
+
+                <?php endif; ?>
+
+                <?php if ($subheader): ?>
+
+                    <p><?= $this->escapeHtml($subheader) ?></p>
+
+                <?php endif; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+        <?php if ($paragraphs): ?>
+
+            <div class="padding-horizontal-1
+                xlarge-padding-horizontal-2">
+
+                <div>
+
+                    <?php foreach ($paragraphs as $paragraph): ?>
+
+                        <p><?= nl2br(
+                            $this->escapeHtml(trim($paragraph))
+                        ) ?></p>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            </div>
+
+        <?php endif; ?>
+
+    </div>
+
+</div>
