@@ -45,16 +45,35 @@
   &__direction {
     font-size: $global-font-size;
     font-weight: 400;
-    /*text-transform: uppercase;*/
     letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-    &__title {
+  &__title {
     font-size: $global-font-size;
     font-weight: 600;
     line-height: 1.4;
     color: $white;
     word-break: break-word;
+  }
+
+  &__icon {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  &__prev &__direction {
+    justify-content: flex-start;
+  }
+
+  &__next &__direction {
+    justify-content: flex-end;
   }
 
   &__next {
@@ -83,12 +102,40 @@
     }
   }
 
+  &__prev:hover &__icon {
+    transform: translateX(-4px);
+  }
+
+  &__next:hover &__icon {
+    transform: translateX(4px);
+  }
+
+  // Explicit Font Awesome glyphs
+  .fa-long-arrow-alt-left::before {
+    content: "\f30a";
+  }
+
+  .fa-long-arrow-alt-right::before {
+    content: "\f30b";
+  }
+
   @media (max-width: 599px) {
     
 
     &__link {
       flex: 0 1 auto;
       width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__icon {
+      transition: none;
+    }
+
+    &__prev:hover &__icon,
+    &__next:hover &__icon {
+      transform: none;
     }
   }
 }
