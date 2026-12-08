@@ -20,10 +20,9 @@
     flex: 1 1 240px;
     gap: 0.5rem;
     padding: 0.5 * $global-padding $global-padding;
-    background: $secondary-color;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    color: $white;
+    border-bottom: rem-calc(2px) solid $secondary-color;
+    /*border-radius: rem-calc(18px);*/
+    color: $secondary-color;
     text-decoration: none;
     transition: background-color 0.2s ease;
     @include breakpoint (medium) {
@@ -32,13 +31,16 @@
 
     &:hover,
     &:focus-visible {
-      background: darken($secondary-color, 5%);
+      /*background: darken($secondary-color, 5%);*/
       text-decoration: none;
     }
 
     &:focus-visible {
       outline: 2px solid currentColor;
       outline-offset: 3px;
+    }
+    &:focus {
+      color: $body-font-color;
     }
   }
 
@@ -55,7 +57,7 @@
     font-size: $global-font-size;
     font-weight: 600;
     line-height: 1.4;
-    color: $white;
+    color: $body-font-color;
     word-break: break-word;
   }
 
@@ -79,26 +81,28 @@
   &__next {
     text-align: right;
     margin-left: auto;
-    color: $white;
-    border-radius: 0.5rem;
+    color: $body-font-color;
+    /*border-radius: 0.5rem;*/
       &:focus {
-      color: $warning-color;
+      color: $body-font-color;
     }
       &:hover {
-      color: darken($warning-color, 15%);
+      color: darken($primary-color, 5%);
+      transition: transform 0.5s ease;
     }
   }
 
   &__prev {
     text-align: left;
     margin-right: auto;    
-    color: $white;
-    border-radius: 0.5rem;
+    color: $body-font-color;
+    /*border-radius: 0.5rem;*/
       &:focus {
-      color: $warning-color;
+      color: $body-font-color;
     }
       &:hover {
-      color: darken($warning-color, 15%);
+      color: darken($primary-color, 5%);
+      transition: transform 0.5s ease;
     }
   }
 
