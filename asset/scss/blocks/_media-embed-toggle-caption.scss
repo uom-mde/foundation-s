@@ -71,7 +71,7 @@ margin: 0 auto;
 }
 
 .toggle-caption-img img {
-  height: 40vh;
+  height: 40vh!important;
   object-fit: cover;
   object-position: center;
   width: 100vw;
@@ -79,20 +79,20 @@ margin: 0 auto;
     //height: 70vh;
   //}
   @include breakpoint(medium) {
-    height: 50vh;
+    height: 50vh!important;
   }
   @include breakpoint(large) {
-    height: 60vh;
+    height: 60vh!important;
   }
 }
 
 .toggle-caption-img .toggle-caption .orbit-caption {
-  max-height: 42vh;
+  max-height: 42vh!important;
   @include breakpoint(medium) {
-  max-height: 52vh;
+  max-height: 52vh!important;
   }
   @include breakpoint(large) {
-    max-height: 62vh;
+    max-height: 62vh!important;
   }
 }
 
