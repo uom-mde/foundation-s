@@ -9,16 +9,20 @@
     align-items: center;
     gap: rem-calc(16);
     padding: rem-calc(20);
-    border: rem-calc(2px) solid $secondary-color;
+    border: rem-calc(1.5px) solid $secondary-color;
     text-decoration: none;
     border-radius: 2rem;
+    color: $secondary-color;
 
     transition:
       background-color 180ms ease,
-      border-color 180ms ease;
+      border-color 180ms ease,
+      color 180ms ease;
 
-    &:hover {
-      background-color: $light-gray;
+    &:hover,
+    &:focus-visible {
+      background-color: $secondary-color;
+      color: $white;
       text-decoration: none;
     }
 
@@ -31,14 +35,12 @@
   &__prev {
     grid-column: 1;
     text-align: left;
-    color: $secondary-color;
   }
 
   &__next {
     grid-column: 2;
     justify-content: flex-end;
     text-align: right;
-    color: $secondary-color;
   }
 
   &__title {
@@ -48,7 +50,7 @@
     font-weight: 500;
     line-height: 1.4;
     overflow-wrap: anywhere;
-    color: $secondary-color;
+    color: inherit;
   }
 
   &__arrow {
