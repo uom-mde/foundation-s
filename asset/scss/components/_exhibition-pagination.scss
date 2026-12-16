@@ -15,9 +15,9 @@
     color: $secondary-color;
 
     transition:
-      background-color 300ms ease-in-out,
-      border-color 300ms ease-in-out,
-      color 300ms ease-in-out;
+      background-color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 350ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover,
     &:focus-visible {
@@ -56,7 +56,7 @@
   exhibition-pagination__icon {
     flex-shrink: 0;
     font-size: rem-calc(24);
-    transition: transform 180ms ease;
+    transition: transform 350ms ease;
   }
 
   &__prev:hover exhibition-pagination__icon {
