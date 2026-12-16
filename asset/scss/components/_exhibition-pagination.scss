@@ -15,9 +15,9 @@
     color: $secondary-color;
 
     transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease;
+      background-color 300ms ease-in-out,
+      border-color 300ms ease-in-out,
+      color 300ms ease-in-out;
 
     &:hover,
     &:focus-visible {
@@ -53,28 +53,28 @@
     color: inherit;
   }
 
-  &__arrow {
+  exhibition-pagination__icon {
     flex-shrink: 0;
     font-size: rem-calc(24);
     transition: transform 180ms ease;
   }
 
-  &__prev:hover &__arrow {
+  &__prev:hover exhibition-pagination__icon {
     transform: translateX(-4px);
   }
 
-  &__next:hover &__arrow {
+  &__next:hover exhibition-pagination__icon {
     transform: translateX(4px);
   }
 
   @media (prefers-reduced-motion: reduce) {
     &__link,
-    &__arrow {
+    exhibition-pagination__icon {
       transition: none;
     }
 
-    &__prev:hover &__arrow,
-    &__next:hover &__arrow {
+    &__prev:hover exhibition-pagination__icon,
+    &__next:hover exhibition-pagination__icon {
       transform: none;
     }
   }
