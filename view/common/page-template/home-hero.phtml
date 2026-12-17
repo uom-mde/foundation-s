@@ -1,0 +1,33 @@
+<?php
+
+$this->headLink()->prependStylesheet(
+    $this->assetUrl('css/page-blocks.css', 'Omeka')
+);
+
+$this->htmlElement('body')->appendAttribute(
+    'class',
+    'page ' . $page->slug()
+);
+
+$this->htmlElement('body')->appendAttribute(
+    'class',
+    'full-width home-hero-page'
+);
+
+// Communicate with the parent layout.
+$this->layout()->setVariable('showHomeHero', true);
+$this->layout()->setVariable('page', $page);
+
+$this->pageTitle($page->title(), 2);
+
+?>
+
+<?php $this->trigger('view.show.before'); ?>
+
+<div id="blocks" class="blocks">
+
+    <?= $this->content ?>
+
+</div>
+
+<?php $this->trigger('view.show.after'); ?>

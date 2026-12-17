@@ -28,7 +28,32 @@ $this->trigger('view.layout');
 $this->jsTranslate();
 $userBar = $this->userBar();
 
+$showHomeHero = !empty($this->showHomeHero);
+
+$homeHeroImages = [];
+
+if ($showHomeHero) {
+
+    $homeHeroImages = [
+        'desktop' => $this->themeSettingAsset('home_hero_image'),
+        'laptop'  => $this->themeSettingAsset('home_hero_laptop'),
+        'tablet'  => $this->themeSettingAsset('home_hero_tablet'),
+        'mobile'  => $this->themeSettingAsset('home_hero_mobile'),
+    ];
+
+    // Only activate the hero if an image is available.
+    $showHomeHero = (bool) array_filter($homeHeroImages);
+}
+
 $navLayout = ($this->themeSetting('nav_layout')) ? $this->themeSetting('nav_layout') : 'dropdown';
+if ($showHomeHero) {
+
+    $navLayout = 'dropdown';
+
+    // Suppress the original Foundation site-wide banner.
+    $banner = null;
+}
+
 $this->htmlElement('body')->appendAttribute('class', $navLayout . '-menu');
 if ($userBar) {
     $this->htmlElement('body')->appendAttribute('class', 'user-bar');
@@ -84,11 +109,22 @@ $currentLocale = $this->siteSetting('locale') ?: 'en_US';
         <div class="off-canvas-content" data-off-canvas-content>
             <a id="skipnav" href="#content"><?php echo $this->translate('Skip to main content'); ?></a>
             <?php echo $userBar; ?>
-            <header>
+            <header<?= $showHomeHero ? ' class="home-hero"' : '' ?>>
+                <?php if ($showHomeHero): ?>
+                    <div class="home-hero__image">
+                        <?= $this->partial(
+                            'common/partial/responsive-banner-image',
+                            [
+                                'images' => $homeHeroImages,
+                                'altText' => '',
+                            ]
+                        ) ?>
+                    </div>
+                <?php endif; ?>
                 <?php if ($navLayout == 'vertical'): ?>
-                <?php echo $this->partial('common/header-vertical'); ?>
+                    <?= $this->partial('common/header-vertical'); ?>
                 <?php else: ?>
-                <?php echo $this->partial('common/header-dropdown'); ?>
+                    <?= $this->partial('common/header-dropdown'); ?>
                 <?php endif; ?>
             </header>
             <?php if ($banner && ($navLayout == 'dropdown')): ?>
