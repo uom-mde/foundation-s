@@ -490,6 +490,12 @@ This theme incorporates the following third-party software.
 - License: MIT
 - Source: https://masonry.desandro.com/
 
+## PDF.js
+
+- Author: Andrea Leofreddi and contributors
+- License: Apache 2.0
+- Source: https://mozilla.github.io/pdf.js/
+
 ## svg-pan-zoom
 
 - Author: Andrea Leofreddi and contributors
