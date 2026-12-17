@@ -1,0 +1,39 @@
+<div class="full-width img-hero img-hero--gradient">
+
+    <?= $this->partial(
+        'common/partial/responsive-banner-image',
+        [
+            'images' => $images,
+            'altText' => $altText,
+        ]
+    ) ?>
+
+    <div class="grid-container">
+        <div class="hero-title-img">
+
+            <?php if ($header): ?>
+                <h1><?= $this->escapeHtml($header) ?></h1>
+            <?php endif; ?>
+
+            <?php if ($subheader): ?>
+                <p><?= $this->escapeHtml($subheader) ?></p>
+            <?php endif; ?>
+
+        </div>
+    </div>
+
+</div>
+
+<?php if ($caption): ?>
+
+    <div class="full-width dark-background
+        large-padding-horizontal-1
+        xlarge-padding-horizontal-2">
+
+        <div class="caption asset-caption">
+            <p><?= nl2br($this->escapeHtml($caption)) ?></p>
+        </div>
+
+    </div>
+
+<?php endif; ?>

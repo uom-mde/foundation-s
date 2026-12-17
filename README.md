@@ -327,6 +327,48 @@ causes media on the Item Show page to be blurred automatically.
 
 ---
 
+## Enhanced Image Banner Block
+
+The theme supports an extended version of the Page Blocks module's
+Image Banner block, replacing manually coded HTML banners with
+reusable, configurable block templates.
+
+### Features
+
+- Four responsive image assets using the HTML `<picture>` element.
+- Device-specific image cropping and image fallback.
+- Alternative text, captions and attribution.
+- H1 heading, optional subheading and introductory paragraphs.
+- Integration with the Foundation grid, responsive breakpoints
+  and existing SCSS styling.
+
+### Block Templates
+
+| Template | Description |
+| --- | --- |
+| Full-width image with text overlay | Image banner with a translucent heading panel. |
+| Split image and text | Responsive image and introductory text layout, with 7:5 and 8:4 column ratios. |
+| Left-aligned gradient banner | White text over a responsive dark gradient. |
+
+Templates are selectable through the block's Layout settings
+in the Omeka S page editor.
+
+### Responsive Images
+
+Recommended image widths are 600px, 1200px, 1600px and 2000px.
+Smaller image variants are optional.
+
+### Dependencies and Compatibility
+
+Requires Omeka S 4.1+ and the modified [Page Blocks module](https://github.com/johndmccrory/omeka-s-module-pageblocks/tree/imageBanner)
+with native block template support.
+
+The original Image Banner template and tint functionality
+are retained for backward compatibility. Existing manually
+coded HTML banners remain supported by the shared SCSS rules.
+
+---
+
 # CSS Classes
 
 The following utility classes can be applied to Media Embed blocks.

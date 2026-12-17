@@ -24,8 +24,8 @@
       color: $white;
       text-decoration: none;
     }
-
-    &.button.warning {
+    &.button a {
+      color: $white;
       text-decoration: none;
     }
   }
@@ -119,6 +119,7 @@
 
 /* Grey background */
 
-.gray-background {
+.gray-background,
+.grey-background {
   background: $light-gray;
 }
