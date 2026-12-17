@@ -11,13 +11,14 @@ $translate = $this->plugin('translate');
 
         <?php if ($prevPage): ?>
             <a class="exhibition-pagination__link exhibition-pagination__prev"
-            href="<?= $this->escapeHtmlAttr($prevPage->siteUrl()) ?>">
+                href="<?= $this->escapeHtmlAttr($prevPage->siteUrl()) ?>">
 
-                <span class="exhibition-pagination__direction">
-                    <span class="fas fa-long-arrow-alt-left exhibition-pagination__icon"
-                          aria-hidden="true"></span>
-                    <?= $this->escapeHtml($translate('Previous')) ?>
+                <span class="show-for-sr">
+                    <?= $this->escapeHtml($translate('Previous')) ?>:
                 </span>
+
+                <span class="fas fa-long-arrow-alt-left exhibition-pagination__icon"
+                    aria-hidden="true"></span>
 
                 <span class="exhibition-pagination__title">
                     <?= $this->escapeHtml($prevPage->title()) ?>
@@ -28,17 +29,18 @@ $translate = $this->plugin('translate');
 
         <?php if ($nextPage): ?>
             <a class="exhibition-pagination__link exhibition-pagination__next"
-            href="<?= $this->escapeHtmlAttr($nextPage->siteUrl()) ?>">
+               href="<?= $this->escapeHtmlAttr($nextPage->siteUrl()) ?>">
 
-                <span class="exhibition-pagination__direction">
-                    <?= $this->escapeHtml($translate('Next')) ?>
-                    <span class="fas fa-long-arrow-alt-right exhibition-pagination__icon"
-                          aria-hidden="true"></span>
+                <span class="show-for-sr">
+                    <?= $this->escapeHtml($translate('Next')) ?>:
                 </span>
 
                 <span class="exhibition-pagination__title">
                     <?= $this->escapeHtml($nextPage->title()) ?>
                 </span>
+
+                <span class="fas fa-long-arrow-alt-right exhibition-pagination__icon"
+                    aria-hidden="true"></span>
 
             </a>
         <?php endif; ?>
