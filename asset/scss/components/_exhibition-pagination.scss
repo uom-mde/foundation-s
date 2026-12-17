@@ -1,141 +1,126 @@
-
-/* ==========================================================================
-   Exhibition Page Pagination
-   ========================================================================== */
-
 .exhibition-pagination {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 3rem 0 2rem;
-  width: 100%;
-  /*@include breakpoint(small only) {
-    flex-direction: column-reverse;
-  }*/
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: rem-calc(12);
+  margin-block: rem-calc(40);
+
+  @include breakpoint(600) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include breakpoint(medium) {
+      gap: rem-calc(24);
+  }
 
   &__link {
     display: flex;
-    flex-direction: column;
-    flex: 1 1 240px;
-    gap: 0.5rem;
-    padding: 0.5 * $global-padding $global-padding;
-    background: $secondary-color;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    color: $white;
+    align-items: center;
+    gap: rem-calc(8);
+    padding: rem-calc(12);
+    border: rem-calc(1.5px) solid $secondary-color;
+    color: $secondary-color;
     text-decoration: none;
-    transition: background-color 0.2s ease;
-    @include breakpoint (medium) {
-    max-width: rem-calc(250);
+    width: rem-calc(275);
+
+    transition:
+      background-color 350ms ease-in-out,
+      border-color 350ms ease-in-out,
+      color 350ms ease-in-out;
+
+    @include breakpoint(600) {
+      flex-direction: row;
+      align-items: center;
+      gap: rem-calc(16);
+      padding: rem-calc(12);
     }
 
     &:hover,
     &:focus-visible {
-      background: darken($secondary-color, 5%);
+      background-color: $secondary-color;
+      color: $white;
       text-decoration: none;
     }
 
     &:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 3px;
-    }
-  }
-
-  &__direction {
-    font-size: $global-font-size;
-    font-weight: 400;
-    letter-spacing: 0.05em;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  &__title {
-    font-size: $global-font-size;
-    font-weight: 600;
-    line-height: 1.4;
-    color: $white;
-    word-break: break-word;
-  }
-
-  &__icon {
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
-    font-size: 1.125rem;
-    line-height: 1;
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
-  }
-
-  &__prev &__direction {
-    justify-content: flex-start;
-  }
-
-  &__next &__direction {
-    justify-content: flex-end;
-  }
-
-  &__next {
-    text-align: right;
-    margin-left: auto;
-    color: $white;
-    border-radius: 0.5rem;
-      &:focus {
-      color: $warning-color;
-    }
-      &:hover {
-      color: darken($warning-color, 15%);
+      outline: 2px solid $primary-color;
+      outline-offset: 4px;
     }
   }
 
   &__prev {
+    grid-column: 1;
+    order: 2;
     text-align: left;
-    margin-right: auto;    
-    color: $white;
-    border-radius: 0.5rem;
-      &:focus {
-      color: $warning-color;
-    }
-      &:hover {
-      color: darken($warning-color, 15%);
+    align-items: center;
+
+    @include breakpoint(medium) {
+      align-items: center;
+      order: 1;
     }
   }
 
-  &__prev:hover &__icon {
+  &__next {
+    grid-column: 1;
+    order: 1;
+    text-align: right;
+    align-items: flex-end;
+
+    @include breakpoint(medium) {
+      grid-column: 2;
+      align-items: center;
+      justify-content: flex-end;
+      order: 2;
+    }
+  }
+
+  &__next &__icon {
+    order: 0;
+
+    @include breakpoint(medium) {
+      order: 0;
+    }
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    font-size: rem-calc(14);
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    color: inherit;
+  }
+
+  exhibition-pagination__icon {
+    flex-shrink: 0;
+    font-size: rem-calc(24);
+    transition: transform 350ms ease;
+  }
+
+  &__prev:hover exhibition-pagination__icon {
     transform: translateX(-4px);
   }
 
-  &__next:hover &__icon {
+  &__next:hover exhibition-pagination__icon {
     transform: translateX(4px);
   }
 
-  // Explicit Font Awesome glyphs
-  .fa-long-arrow-alt-left::before {
-    content: "\f30a";
-  }
-
-  .fa-long-arrow-alt-right::before {
-    content: "\f30b";
-  }
-
-  @media (max-width: 599px) {
-    
-
-    &__link {
-      flex: 0 1 auto;
-      width: 100%;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    &__icon {
+    &__link,
+    exhibition-pagination__icon {
       transition: none;
     }
 
-    &__prev:hover &__icon,
-    &__next:hover &__icon {
+    &__prev:hover exhibition-pagination__icon,
+    &__next:hover exhibition-pagination__icon {
       transform: none;
     }
+  }
+}
+
+span.fas.exhibition-pagination__icon {
+  font-size: $global-font-size;
+  @include breakpoint(600) {
+    font-size: 1.25 * $global-font-size;
   }
 }
