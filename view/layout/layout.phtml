@@ -110,21 +110,17 @@ $currentLocale = $this->siteSetting('locale') ?: 'en_US';
             <a id="skipnav" href="#content"><?php echo $this->translate('Skip to main content'); ?></a>
             <?php echo $userBar; ?>
             <header<?= $showHomeHero ? ' class="home-hero"' : '' ?>>
-                <?php if ($showHomeHero): ?>
-                    <div class="home-hero__image">
-                        <?= $this->partial(
-                            'common/partial/responsive-banner-image',
-                            [
-                                'images' => $homeHeroImages,
-                                'altText' => '',
-                            ]
-                        ) ?>
-                    </div>
-                <?php endif; ?>
                 <?php if ($navLayout == 'vertical'): ?>
-                    <?= $this->partial('common/header-vertical'); ?>
+                    <?= $this->partial('common/header-vertical') ?>
                 <?php else: ?>
-                    <?= $this->partial('common/header-dropdown'); ?>
+                    <?= $this->partial(
+                        'common/header-dropdown',
+                        [
+                            'site' => $this->currentSite(),
+                            'showHomeHero' => $showHomeHero,
+                            'homeHeroImages' => $homeHeroImages,
+                        ]
+                    ) ?>
                 <?php endif; ?>
             </header>
             <?php if ($banner && ($navLayout == 'dropdown')): ?>

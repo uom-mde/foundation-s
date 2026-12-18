@@ -1,3 +1,18 @@
+<?php
+$showHomeHero = $showHomeHero ?? false;
+?>
+<?php if ($showHomeHero): ?>
+    <div class="home-hero__stage">
+        <div class="home-hero__image">
+            <?= $this->partial(
+                'common/partial/responsive-banner-image',
+                [
+                    'images' => $homeHeroImages,
+                    'altText' => '',
+                ]
+            ) ?>
+        </div>
+<?php endif; ?>
 <div class="header-uom grid-x grid-padding-x grid-container flex-container align-middle align-justify">
     <div class="university-logo"><a href="http://www.manchester.ac.uk"><img
             src="https://assets.manchester.ac.uk/corporate/images/design/logo-university-of-manchester.png"
@@ -44,6 +59,25 @@
         </nav>
     </div>
 </div>
+<?php if ($showHomeHero): ?>
+
+        <?php
+        $heroSubtitle = trim(
+            (string) $this->themeSetting('home_hero_subtitle')
+        );
+        ?>
+        <div class="home-hero__heading grid-container">
+            <h1 class="home-hero__title">
+                <?= $this->escapeHtml($site->title()) ?>
+            </h1>
+            <?php if ($heroSubtitle !== ''): ?>
+                <p class="home-hero__subtitle">
+                    <?= $this->escapeHtml($heroSubtitle) ?>
+                </p>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
 <div class="top-bar">
     <div class="top-bar-left flex-container align-middle medium-margin-left-1 large-margin-left-2">
         <div class="home-icon margin-right-1">

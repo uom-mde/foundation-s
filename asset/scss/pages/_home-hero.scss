@@ -1,73 +1,144 @@
 /* ==========================================================================
-   Home Page Hero
+   Immersive Exhibition Landing Page
    ========================================================================== */
 
 header.home-hero {
+
   position: relative;
-  isolation: isolate;
-  min-height: 55vh;
-  background: $black;
 
-  @include breakpoint(medium) {
-    min-height: 65vh;
-  }
+    .home-hero__stage {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
 
-  @include breakpoint(large) {
-    min-height: 80vh;
-  }
+    // Responsive hero image
+    .home-hero__image {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
 
-  // Responsive hero image
-  .home-hero__image {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
+      picture,
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
 
-    picture {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-  }
-
-  // Gradient behind navigation
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background: linear-gradient(
-      to bottom,
-      rgba($black, 0.85) 0%,
-      rgba($black, 0.50) 20%,
-      rgba($black, 0) 60%
-    );
-  }
-
-  // Transparent navigation
-  #dropdown-bar {
-    background: transparent;
-
-    #main-nav {
-      background: transparent;
-
-      > li > a {
-        color: $white;
+      img {
+        object-fit: cover;
+        object-position: center;
       }
     }
 
-    .title-bar {
+    // Gradient behind corporate branding
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background:
+        linear-gradient(
+          to bottom,
+          rgba($black, 0.85) 0%,
+          rgba($black, 0.50) 15%,
+          rgba($black, 0) 40%
+        ),
+        linear-gradient(
+          to top,
+          rgba($black, 0.90) 0%,
+          rgba($black, 0.60) 25%,
+          rgba($black, 0.15) 50%,
+          rgba($black, 0) 70%
+        );
+    }
+
+    // Corporate header
+    .header-uom {
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
+      margin-inline: auto;
       background: transparent;
+      color: $white;
+
+    .site-heading {
+      color: $white;
+      }
+
+      #lang {
+        a {
+          color: $white;
+        }
+      }
+
+      .search-icon {
+        background: transparent;
+        color: $white;
+      }
+     }
+  }
+    .home-hero__heading {
+    position: relative;
+    width: 100%;
+    margin-top: auto;
+    padding-block: rem-calc(32);
+    color: $white;
+
+    @include breakpoint(large) {
+
+      // Allow space for the overlapping 75px navigation bar
+      padding-bottom: calc(75px + 3rem);
+    }
+  }
+
+  .home-hero__title {
+    color: inherit;
+    font-weight: 300;
+    font-size: rem-calc(36);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+    max-width: 24ch;
+
+    @include breakpoint(medium) {
+      font-size: rem-calc(48);
+    }
+
+    @include breakpoint(large) {
+      font-size: rem-calc(64);
+    }
+  }
+
+  .home-hero__subtitle {
+    color: inherit;
+    font-size: rem-calc(18);
+    line-height: 1.4;
+    max-width: 50ch;
+    margin-bottom: 0;
+
+    @include breakpoint(large) {
+      font-size: rem-calc(24);
+    }
+  }
+  .top-bar {
+    position: relative;
+    z-index: 5;
+    margin-top: -75px;
+    min-height: 75px;
+
+    background: rgba($black, 0.55);
+    color: $white;
+
+    .main-navigation__container > ul {
+      background: transparent;
+    }
+
+    .site-title a,
+    .main-navigation__container > ul > li > a {
+      color: $white;
     }
   }
 }
